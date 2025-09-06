@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario Multipasos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <form id="multiStepForm">
+            <div class="step active">
+                <h2>Información Personal</h2>
+                <input type="text" placeholder="Nombre" required />
+                <input type="email" placeholder="Correo Electronico" required />
+                <input type="password" placeholder="Contraseña" required />
+            </div>
+
+            <div class="step">
+                <h2>Detalles Adicionales</h2>
+                <input type="number" placeholder="Edad" min="0" required />
+                <label for="birthday">Fecha de Nacimiento</label>
+                <input type="date" id:="birthday" required />
+                <select required>
+                    <option value="">Selecciona tu país</option>
+                    <option>México</option>
+                    <option>España</option>
+                    <option>Argentina</option>
+                    <option>Colombia</option>
+                </select>
+            </div>
+
+            <div class="step">
+                <h2>Preferencias</h2>
+                <p>Genero:</p>
+                <label for="man"><input type="radio" name="genero" id="man" value="hombre" />Hombre</label>
+                <label for="woman"><input type="radio" name="genero" id="woman" value="mujer" />Mujer</label>
+                <label for="other"><input type="radio" name="genero" id="other" value="otro" />Otro</label>
+
+                <p>Intereses:</p>
+                <label for="sports"><input type="checkbox" id="sports" />Deportes</label>
+                <label for="music"><input type="checkbox" id="music" />Musica</label>
+                <label for="technology"><input type="checkbox" id="technology" />Tecnología</label>
+            </div>
+
+            <div class="step">
+                <h2>Comentarios y archivos</h2>
+                <textarea placeholder="Escribe un comentario"></textarea>
+                <input type="file" />
+            </div>
+
+            <div class="step">
+                <h2>Confirmar</h2>
+                <p>Revisa tus datos antes de enviar.</p>
+                <button type="submit">Enviar</button>
+            </div>
+
+            <div class="buttons">
+                <button type="button" id="prevBtn" onclick="nextPrev(-1)" disabled>Atrás</button>
+                <button type="button" id="nextBtn" onclick="nextPrev(1)">Siguiente</button>
+            </div>
+        </form>
+    </div>
+
+    <dialog id="modal">
+        <h2>🎉 ¡Formulario enviado!</h2>
+        <p>Tu información ha sido registrada con éxito.</p>
+        <button class="modal-button" id="closeModal">Cerrar</button>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
